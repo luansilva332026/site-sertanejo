@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Press Kit &amp; Fotos | Luan Silva</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #c99d1e;
+      --gold-dark: #9c770f;
+      --text-dark: #1a1a1a;
+      --text-muted: #555555;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --border-light: rgba(201, 157, 30, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Imagem branca Luan Silva de fundo bem clarinha (opacidade 0.60) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("assets/images/image-4.png.jpeg") center / cover no-repeat;
+      opacity: 0.60;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.32);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border-light);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--gold-dark);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #000;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid var(--gold-dark);
+      color: var(--gold-dark);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 10px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .pk-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 50px 5% 80px;
+    }
+
+    .pk-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold-dark);
+    }
+
+    .pk-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dl-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 50px;
+      background: var(--gold);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      box-shadow: 0 6px 18px rgba(201, 157, 30, 0.35);
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .btn-dl-pdf:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+    .pk-release {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      padding: 30px 28px;
+      margin-bottom: 42px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    .pk-release h2 {
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .pk-release p {
+      color: #2b2b2b;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .section-heading {
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold-dark);
+      margin-bottom: 22px;
+    }
+
+    .pk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .pk-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    /* Fotos compactas e SEM CORTES */
+    .pk-card-img-wrap {
+      background: #f4f4f4;
+      height: 185px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .pk-card img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .pk-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .pk-card-body strong {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+    }
+
+    .pk-btn-dl {
+      display: inline-block;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 50px;
+      background: var(--gold);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .pk-btn-dl:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.86);
+      border-top: 1px solid var(--border-light);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <img src="assets/images/image-6.png.jpeg" alt="Símbolo Violão Luan Silva">
+      <span>Luan Silva</span>
+    </a>
+
+    <a href="index.html" class="btn-outline">Voltar ao Site</a>
+  </header>
+
+  <main class="pk-wrap">
+    <div class="pk-top">
+      <div>
+        <p class="kicker">Material Oficial de Divulgação</p>
+        <h1>Press Kit &amp; Fotos</h1>
+      </div>
+
+      <div class="pk-actions">
+        <a href="index.html" class="btn-outline">Voltar</a>
+      </div>
+    </div>
+
+    <section class="pk-release">
+      <h2>Release Oficial</h2>
+      <p>
+        Com presença de palco marcante e carisma junto ao público, <strong>Luan Silva</strong> entrega um show
+        dinâmico de aproximadamente <strong>2h30</strong>, misturando os maiores sucessos do sertanejo atual,
+        clássicos do modão e músicas autorais.
+      </p>
+      <p>
+        Formatos disponíveis: <strong>Banda Completa</strong> ou <strong>Acústico</strong>, atendendo bares,
+        eventos corporativos, casas de show, festas particulares e festas de peão.
+      </p>
+    </section>
+
+    <h2 class="section-heading">Fotos e Material para Download</h2>
+
+    <div class="pk-grid">
+      <div class="pk-card">
+        <div class="pk-card-img-wrap">
+          <img src="assets/images/image-1.png.jpeg" alt="Luan Silva - Foto O Show">
+        </div>
+        <div class="pk-card-body">
+          <strong>Foto 01 &bull; O Show</strong>
+          <a href="assets/images/image-1.png.jpeg" download="luan-silva-foto-01.jpeg" data-dl="foto1" class="pk-btn-dl">Baixar Foto</a>
+        </div>
+      </div>
+
+      <div class="pk-card">
+        <div class="pk-card-img-wrap">
+          <img src="assets/images/image-2.png.jpeg" alt="Luan Silva - Foto 2">
+        </div>
+        <div class="pk-card-body">
+          <strong>Foto 02 &bull; Divulgação</strong>
+          <a href="assets/images/image-2.png.jpeg" download="luan-silva-foto-02.jpeg" data-dl="foto2" class="pk-btn-dl">Baixar Foto</a>
+        </div>
+      </div>
+
+      <div class="pk-card">
+        <div class="pk-card-img-wrap">
+          <img src="assets/images/image-6.png.jpeg" alt="Símbolo Violão Luan Silva">
+        </div>
+        <div class="pk-card-body">
+          <strong>Logo &bull; Símbolo Violão</strong>
+          <a href="assets/images/image-6.png.jpeg" download="luan-silva-logo-violao.jpeg" data-dl="logo" class="pk-btn-dl">Baixar Logo</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Luan Silva &bull; Press Kit Oficial</p>
+  </footer>
+
+  <script src="assets/js/press-kit-downloads.js"></script>
+  <script>
+    document.querySelectorAll('.pk-btn-dl[data-dl]').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        var key = btn.getAttribute('data-dl');
+        var fileName = btn.getAttribute('download') || 'foto.jpeg';
+        if (window.PK_DOWNLOADS && window.PK_DOWNLOADS[key]) {
+          e.preventDefault();
+          var link = document.createElement('a');
+          link.href = window.PK_DOWNLOADS[key];
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
